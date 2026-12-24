@@ -16,7 +16,9 @@ export function headP(L,az,el,off=0,out=V()){
   if(off){const l=out.length();out.multiplyScalar(1+off/l)}
   return out;
 }
-const headGrid=(L,nu,nv,off)=>grid(nu,nv,(u,v,o)=>{const az=(u*360-180)*D,el=(v*180-90)*D;headP(L,az,el,off(az,el),o)});
+// 路人用較少的面數（LOD=.6）；坐下來的客人維持完整精度
+let LOD=1;const qn=n=>Math.max(6,Math.round(n*LOD));
+const headGrid=(L,nu,nv,off)=>grid(qn(nu),qn(nv),(u,v,o)=>{const az=(u*360-180)*D,el=(v*180-90)*D;headP(L,az,el,off(az,el),o)});
 function frontZ(L,x,y){let lo=0,el=Math.asin(clamp(y/(L.head.h*(y<0?L.head.chin:1)),-.99,.99)),hi=Math.PI/2;const p=V();
   for(let i=0;i<18;i++){const m=(lo+hi)/2;headP(L,m,el,0,p);p.x<Math.abs(x)?lo=m:hi=m}return p.z}
 
@@ -35,11 +37,11 @@ function buildHair(b,L){
   const cap=(line,th=.045,groove=.008)=>{
     b.add(headGrid(L,72,44,(az,el)=>{const a=Math.abs(az)/D,e=el/D;let l=line[line.length-1][1];
       for(let i=1;i<line.length;i++)if(a<=line[i][0]){l=lerp(line[i-1][1],line[i][1],sstep(line[i-1][0],line[i][0],a));break}
-      const t=sstep(l-3,l+7,e);return lerp(-.05,th,t)+t*groove*Math.sin(az*26)*Math.cos(el)}),
+      const t=sstep(l-3,l+7,e);return lerp(-.05,th,t)+(LOD<1?0:t*groove)*Math.sin(az*26)*Math.cos(el)}),
       {c:H,paint:(p,n,c)=>{const el=Math.asin(clamp(p.y/p.length(),-1,1))/D,az=Math.atan2(p.x,p.z);
         const ring=Math.exp(-(((el-52-Math.sin(az*13)*4)/6)**2));c.lerp(C(lo),clamp((35-el)/90)).lerp(C(hi),ring*.75)}});
   };
-  const strand=(pts,w,th,c=H)=>b.add(lock(pts,w,th,V(0,0,0),18),{c,paint:(p,n,col)=>{col.lerp(C(lo),clamp((.05-p.y)*1.1)*.7);if(n.y>.55)col.lerp(C(hi),.35)}});
+  const strand=(pts,w,th,c=H)=>b.add(lock(pts,w,th,V(0,0,0),LOD<1?8:18),{c,paint:(p,n,col)=>{col.lerp(C(lo),clamp((.05-p.y)*1.1)*.7);if(n.y>.55)col.lerp(C(hi),.35)}});
   const bang=(az0,el0,az1,el1,w,off=.05,th=.03)=>strand([P(az0,el0,.03),P(lerp(az0,az1,.45),lerp(el0,el1,.45),off+.012),P(az1,el1,off*.7)],w,th);
   switch(L.hair){
     case'bald':b.shine=1;break;
@@ -127,10 +129,10 @@ function noseGeo(b,L){
 }
 
 export class Character{
-  constructor(L,scale=1){
+  constructor(L,scale=1,lod=1){LOD=lod;
     this.look=L;this.root=new THREE.Group();this.mats=[toonMat(),outlineMat(.0062)];this.expr='neutral';this.st={gx:0,gy:0};this.t=rnd(100);this.blinkT=rnd(1,3);
     this.hipY=.76;this.sit=0;this.walk=0;this.pose='rest';this.headTilt=V();this.headGoal=V();this.lean=0;this.talkT=0;this.k=0;
-    this.build();this.root.scale.setScalar(scale);this.refresh();this.update(0,true);
+    this.build();this.root.scale.setScalar(scale);this.refresh();this.update(0,true);LOD=1;
   }
   part(b){const m=b.mesh(this.mats[0],this.mats[1]);return m}
   build(){
@@ -140,7 +142,7 @@ export class Character{
     let b=new Builder();const W={slim:.185,normal:.21,muscle:.27,round:.26}[bt],belly={slim:.155,normal:.18,muscle:.19,round:.30}[bt],dz=bt==='round'?.86:.66;
     this.sw=W+.008;const tk=L.outfit==='tank';
     const prof=[[0,-.06],[belly*.92,-.05],[belly*1.02,.06],[belly,.16],[lerp(belly,W,.7),.28],[W*1.02,.38],[W*.88,.445],[W*.5,.49],[.075,.515],[.07,.56],[0,.57]];
-    const cv=new THREE.CatmullRomCurve3(prof.map(p=>V(p[0],p[1],0)),false,'catmullrom',.35),dense=cv.getPoints(90).map(p=>[Math.max(0,p.x),p.y]);b.add(lathe(dense,72),{c:c1,paint:(p,n,c)=>{
+    const cv=new THREE.CatmullRomCurve3(prof.map(p=>V(p[0],p[1],0)),false,'catmullrom',.35),dense=cv.getPoints(qn(80)+10).map(p=>[Math.max(0,p.x),p.y]);b.add(lathe(dense,qn(72)),{c:c1,paint:(p,n,c)=>{
       c.lerp(C(D1),clamp((.12-p.y)*2.2));
       if(L.outfit==='stripe'&&Math.sin(p.y*62)>.25)c.set(c2);
       if(L.outfit==='floral'&&Math.sin(p.x*48+2)*Math.sin(p.y*46)*Math.cos(p.z*30)>.42)c.set(c2);

@@ -88,7 +88,8 @@ export class World{
     b.add(new THREE.ConeGeometry(1.5,3.4,8),{c:'#5f8f92',c2:'#3f5f7a'},T(-2.6,12.2,-16));b.add(ball(.16),{c:'#ffd24a'},T(-2.6,14,-16));
     b.add(cyl(.62,.62,.1,28),{c:'#fff6e6'},T(-2.6,7.6,-14.97,PI/2));b.add(rbox(.07,.45,.04,.01),{c:'#3a2036'},T(-2.6,7.78,-14.88));b.add(rbox(.07,.34,.04,.01),{c:'#3a2036'},T(-2.47,7.55,-14.88,0,0,-1.9));
     b.add(lathe([[3.1,0],[3,1.2],[2.4,2.5],[1.2,3.4],[.3,3.7],[0,3.8]].reverse().reverse(),28),{c:'#7fa89a',c2:'#5f7f8a'},T(8,6.2,-18));b.add(cyl(3,3.1,6.4,28),{c:'#e0bfb2',c2:'#a88098'},T(8,3.2,-18));
-    this.add(b);
+    this.add(b).castShadow=false; // 房屋的影子落在鏡頭外，不必再畫一次
+    
     this.winMat=new THREE.MeshBasicMaterial({vertexColors:true});this.winMesh=gl.mesh(this.winMat);this.winMesh.castShadow=false;this.g.add(this.winMesh);
   }
   fountain(){
@@ -181,7 +182,7 @@ export class World{
   }
   people(){
     this.walkers=[];const n=this.low?3:5,used=[];
-    for(let i=0;i<n;i++){const L=randomLook(used);used.push(L.id);const c=new Character(L,.98);c.walk=1;c.root.traverse(o=>{if(o.isMesh){o.castShadow=i<3&&!o.userData.outline}});const d=i%2?1:-1;
+    for(let i=0;i<n;i++){const L=randomLook(used);used.push(L.id);const c=new Character(L,.98,.6);c.walk=1;c.root.traverse(o=>{if(o.isMesh){o.castShadow=i<3&&!o.userData.outline}});const d=i%2?1:-1;
       c.root.position.set(rnd(-7,7),0,-2.8-i*.95-(i>1?.6:0));c.root.rotation.y=d*PI/2;this.g.add(c.root);this.walkers.push({c,d,v:rnd(.45,.75),stop:0})}
   }
   critters(){
