@@ -164,6 +164,7 @@ export const TITLES = [
   { id:'rent', name:'廣場釘子戶', desc:'連續撐過 5 天攤位費', t:s=>s.bestDay>=5 },
   { id:'fruit', name:'靜物殺手', desc:'畫過全部 5 種非人類', t:s=>Object.keys(s.things||{}).length>=5 },
   { id:'tele', name:'傳聲筒', desc:'接龍單局拿到 7 分以上', t:s=>s.relayBest>=7 },
+  { id:'plein', name:'路邊寫生家', desc:'完成 3 張照片寫生', t:s=>s.photos>=3 },
   { id:'hundred', name:'被我傷害過的人', desc:'累積畫完 30 位客人', t:s=>s.count>=30 },
 ];
 
@@ -179,6 +180,7 @@ export const MODES = {
   soul:{ name:'靈魂速寫', time:15, n:5, pay:.7 },
   free:{ name:'自由畫室', time:0, n:1, pay:0 },
   topic:{ name:'抽題練習', time:90, n:1, pay:0 },
+  photo:{ name:'照片寫生', time:300, n:1, pay:0 },
   relay:{ name:'傳話接龍', time:40, n:1, pay:0 },
 };
 // ---------- 攤位費與道具 ----------

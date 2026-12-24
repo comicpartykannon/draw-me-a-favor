@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>畫得很好，下次別畫了</title>
-<meta name="description" content="3D 搞笑似顏繪模擬經營遊戲 Draw Me a Favor。玩家在黃昏的歐式廣場擺畫攤，限時替性格古怪的卡通客人畫肖像，再看他們的毒舌評價、小費與稱號。支援繪圖筆、滑鼠與手指，還有從蘋果開始的速寫練習、抽題練習，以及與電腦朋友玩的傳話接龍。A funny caricature street artist drawing game in 3D.">
+<meta name="description" content="3D 搞笑似顏繪模擬經營遊戲 Draw Me a Favor。玩家在黃昏的歐式廣場擺畫攤，限時替性格古怪的卡通客人畫肖像，再看他們的毒舌評價、小費與稱號。支援繪圖筆、滑鼠與手指，還有從蘋果開始的速寫練習、抽題練習、拍照後看著畫的照片寫生，以及與電腦朋友玩的傳話接龍。A funny caricature street artist drawing game in 3D.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <meta property="og:title" content="畫得很好，下次別畫了"><meta property="og:description" content="限時幫怪客人畫似顏繪，然後被他罵。"><meta property="og:type" content="website">
@@ -18,7 +18,7 @@
   <h1><span>畫得很好，</span><span>下次別畫了</span></h1>
   <p id="load">正在擺攤，等一下喔……</p>
   <div id="menu" hidden>
-    <button class="big" data-mode="shop"><b>開始營業</b><small id="shopsub"></small></button>
+    <div class="duo"><button class="big" data-mode="shop"><b>開始營業</b><small id="shopsub"></small></button><button class="big photo" data-mode="photo"><b>照片寫生</b><small>拍一張，看著畫</small></button></div>
     <div class="row">
       <button data-mode="relay"><b>傳話接龍</b><small>越傳越歪</small></button>
       <button data-mode="practice"><b>速寫練習</b><small>從蘋果開始</small></button>
@@ -40,7 +40,8 @@
   <button id="pause" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
 </header>
 <button id="look" aria-label="看客人全身"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
-<div id="stage"><div id="bubble" role="status"></div></div>
+<div id="ptools"><button id="pgrid" class="on" aria-pressed="true">格線</button><button id="pview" aria-label="切換照片顯示方式">原圖</button></div>
+<div id="stage"><div id="ref"><canvas id="refc" width="800" height="800" aria-label="寫生照片，點一下吸取顏色"></canvas></div><div id="bubble" role="status"></div></div>
 <div id="intro"><button class="big" id="start"><b>開始畫</b><small id="starts"></small></button></div>
 
 <section id="desk">
@@ -55,6 +56,7 @@
 
 <section id="result"><div id="rin"></div></section>
 <section id="sheet" hidden><div class="panel"><header><h2></h2><button id="close" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="sbody"></div></div></section>
+<div id="pick" hidden></div>
 <div id="toast" role="status"></div>
 <div id="flash"></div>
 <script type="module" src="js/main.js"></script>

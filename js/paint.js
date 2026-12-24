@@ -151,7 +151,7 @@ export class Painter{
   hideLoupe(){if(this.loupe)this.loupe.style.display='none'}
   composite(g=this.g,ui=true){
     g.fillStyle='#fffdf6';g.fillRect(0,0,SIZE,SIZE);const c=this.cur,lv=()=>{if(c&&c.pts&&c.tool!=='eraser'){g.save();g.globalAlpha=BRUSHES[c.tool].a;g.drawImage(this.inked(),0,0);g.restore()}};
-    if(ui&&this.assist)this.guide(g);
+    if(ui&&(this.gridOn??this.assist))this.guide(g);
     g.drawImage(this.color,0,0);if(c?.layer===this.color)lv();g.drawImage(this.line,0,0);if(c?.layer===this.line)lv();
     if(!ui)return;if(c?.stamp){g.save();g.globalAlpha=.85;this.drawStamp(g,c.p);g.restore()}else if(this.tool==='stamp'&&this.hover&&this.enabled){g.save();g.globalAlpha=.35;this.drawStamp(g,this.snapStamp(this.hover));g.restore()}
     if(c?.ell)this.ellipse(g,c);
